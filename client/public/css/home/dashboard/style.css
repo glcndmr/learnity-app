@@ -1,0 +1,583 @@
+/* dashboard.css - Nothor sayfalarıyla uyumlu */
+
+/* Genel Sayfa Stilleri - Nothor sayfalarıyla aynı */
+.dashboard-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container-dashboard {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Üst Kısım (Header) Stilleri - Nothor sayfalarıyla aynı */
+.dashboard-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+.dashboard-header .left-section {
+    display: flex;
+    align-items: center;
+}
+
+.dashboard-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dashboard-header .logo img {
+    width: 70px;
+    height: 70px;
+}
+
+.dashboard-header .logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #667eea;
+    margin: 0;
+    position: relative;
+}
+
+.dashboard-header .logo h1::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    opacity: 0.8;
+}
+
+.dashboard-header .center-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0 2rem;
+}
+
+.dashboard-header .search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    transition: all 0.3s ease;
+    min-width: 300px;
+}
+
+.dashboard-header .search-bar:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+.dashboard-header .search-bar input {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0.5rem;
+    font-size: 1rem;
+    color: #333;
+    flex: 1;
+}
+
+.dashboard-header .search-bar input::placeholder {
+    color: #666;
+    font-weight: 400;
+}
+
+.dashboard-header .search-bar i {
+    color: #667eea;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.dashboard-header .search-bar i:hover {
+    color: #764ba2;
+}
+
+.dashboard-header .right-section {
+    display: flex;
+    align-items: center;
+}
+
+.profile-section {
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.profile-info:hover {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.profile-info .profile-picture {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #667eea;
+}
+
+.profile-info .username {
+    font-weight: 500;
+    color: #333;
+}
+
+.profile-info .profile-dropdown-icon {
+    color: #667eea;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.profile-section.active .profile-dropdown-icon {
+    transform: rotate(180deg);
+    color: #764ba2;
+}
+
+.profile-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    padding: 1rem 0;
+    min-width: 200px;
+    z-index: 1000;
+    display: none;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.profile-section.active .profile-dropdown-menu {
+    display: block;
+}
+
+.profile-dropdown-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.profile-dropdown-menu li a:hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    transform: translateX(5px);
+}
+
+.profile-dropdown-menu li a i {
+    color: #667eea;
+    width: 16px;
+}
+
+/* Profil Kısmı Stilleri - Nothor sayfalarıyla uyumlu */
+.profile-section {
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+}
+
+.profile-info .profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #667eea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.profile-info .profile-details h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.profile-info .profile-details p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.profile-info i {
+    color: #667eea;
+    transition: color 0.3s ease;
+}
+
+.profile-info:hover i {
+    color: #764ba2;
+}
+
+/* User Menu - Nothor sayfalarıyla uyumlu */
+.user-menu {
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar i {
+    font-size: 2rem;
+    color: #667eea;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.user-avatar i:hover {
+    color: #764ba2;
+}
+
+/* Sol Kenar Çubuğu ve Ana İçerik Düzeni */
+.dashboard-wrapper {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    flex-grow: 1;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.left-sidebar {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    height: fit-content;
+    margin-left: -50px; /* Sola kaydırma */
+    margin-right: 50px;
+}
+
+.main-content-area {
+    flex-grow: 1;
+}
+
+/* DİKEY AKORDEON MENÜ STİLLERİ */
+.main-dropdown-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-dropdown-menu .dropdown-item a {
+    position: relative;
+    z-index: 10; /* Menü linklerinin en önde olmasını sağlar */
+    display: block; /* Tıklanabilir alanı genişletir */
+}
+
+.main-dropdown-menu .dropdown-item > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 5px;
+    transition: background 0.2s ease;
+    font-size: 16px;
+}
+
+.main-dropdown-menu .dropdown-item > a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.main-dropdown-menu .submenu {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid #3c00a0;
+    border-radius: 5px;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+.main-dropdown-menu .dropdown-item.active > .submenu {
+    display: block;
+}
+
+.main-dropdown-menu .submenu .submenu {
+    border-left: 2px solid #5d22da;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+.main-dropdown-menu .submenu li a {
+    display: block;
+    padding: 8px 15px;
+    color: #fff;
+    text-decoration: none;
+    white-space: normal;
+    word-wrap: break-word;
+    border-radius: 5px;
+    transition: background 0.2s ease;
+}
+
+.main-dropdown-menu .submenu li a:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.main-dropdown-menu a .fas {
+    color: rgba(255, 255, 255, 0.7);
+    transition: transform 0.3s ease;
+}
+
+.main-dropdown-menu .dropdown-item.active > a .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Ana İçerik Alanı Stilleri */
+.content-area {
+    width: 100%;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.content-area h2 {
+    color: #3c00a0;
+    margin-bottom: 15px;
+}
+
+.content-area p {
+    line-height: 1.6;
+}
+
+/* İstatistik Kartları */
+.dashboard-section {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.dashboard-section h3 {
+    color: #3c00a0;
+    font-size: 24px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 5px solid #3c00a0;
+}
+
+.stat-card h4 {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #3c00a0;
+    margin: 0;
+}
+
+/* Ders Listeleri */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.course-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.course-card h4 {
+    color: #3c00a0;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.course-card .continue-btn, .course-card .explore-btn {
+    display: inline-block;
+    background: #007bff;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+.course-card .explore-btn {
+    background: #28a745;
+}
+
+.course-card .continue-btn:hover {
+    background: #0056b3;
+}
+
+.course-card .explore-btn:hover {
+    background: #218838;
+}
+
+/* Duyurular */
+.announcement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.announcement-item {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid #ffc107;
+}
+
+.announcement-item p {
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 16px;
+}
+
+.announcement-item span {
+    font-size: 13px;
+    color: #888;
+    display: block;
+    text-align: right;
+}
+
+/* Responsive (Mobil Uyumlu) Düzenlemeler */
+@media (max-width: 768px) {
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+    .left-sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+/* AI Modülleri Kartı Stilleri */
+.ai-modules-section {
+    margin-bottom: 2rem;
+}
+.ai-modules-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2);
+    color: white;
+}
+.ai-modules-icon {
+    font-size: 2.5rem;
+    margin-right: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+.ai-modules-content {
+    flex-grow: 1;
+}
+.ai-modules-content h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+.ai-modules-content p {
+    margin: 0;
+    opacity: 0.9;
+}
+.ai-modules-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #667eea;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+.ai-modules-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
